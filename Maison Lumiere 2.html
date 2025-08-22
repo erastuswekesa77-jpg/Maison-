@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Maison Lumiere Bakery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8f0;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #c0392b;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .item {
+      background: #ffffff;
+      border: 2px solid #f3c5b6;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #d35400;
+    }
+    .remove-btn {
+      background: #e74c3c;
+      margin-left: 10px;
+    }
+    .remove-btn:hover {
+      background: #c0392b;
+    }
+    #cart {
+      margin-top: 30px;
+      font-size: 18px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Maison Lumiere Bakery</h1>
+  <h3>✨ Where every bite is art ✨</h3>
+
+  <div class="menu" id="menu"></div>
+
+  <div id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p><strong>Total: Ksh <span id="total">0</span></strong></p>
+  </div>
+
+  <script>
+    const menu = {
+      "Custard Cookies": 200,
+      "Cruffins": 240,
+      "Cinnamon Rolls": 180,
+      "Eclairs": 250,
+      "Orange Crinkle Cookies": 200,
+      "Red Velvet Cookies": 250,
+      "Cookie Sticks": 200,
+      "Sourdough Bread": 250,
+      "Wholegrain Bread": 230
+    };
+
+    const menuDiv = document.getElementById("menu");
+    const cartItems = document.getElementById("cartItems");
+    const totalDisplay = document.getElementById("total");
+
+    let total = 0;
+
+    for (let item in menu) {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `<h3>${item}</h3><p>Ksh ${menu[item]}</p>
+        <button onclick=\"addToCart('${item}', ${menu[item]})\">Add to Cart</button>`;
+      menuDiv.appendChild(div);
+    }
+
+    function addToCart(item, price) {
+      const li = document.createElement("li");
+      li.textContent = `${item} - Ksh ${price}`;
+      
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.className = "remove-btn";
+      removeBtn.onclick = function() {
+        cartItems.removeChild(li);
+        total -= price;
+        totalDisplay.textContent = total;
+      };
+      
+      li.appendChild(removeBtn);
+      cartItems.appendChild(li);
+      total += price;
+      totalDisplay.textContent = total;
+    }
+  </script>
+
+</body>
+</html>
